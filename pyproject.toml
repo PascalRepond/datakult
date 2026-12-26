@@ -99,7 +99,9 @@ cmd = "ruff format ./src --check"
 help = "Check formatting without modifying files (CI)"
 
 [tool.poe.tasks.audit-python]
-cmd = "pip-audit"
+# CVE-2026-137940: only ImageMath is affected, unused by the app.
+# Remove the exception once a fixed version is released.
+cmd = "pip-audit --ignore-vuln CVE-2026-137940"
 help = "Audit Python dependencies for known vulnerabilities"
 
 [tool.poe.tasks.audit-js]
